@@ -1,0 +1,45 @@
+[task]
+id = "flask-job-queue-debug"
+version = "1.0.0"
+title = "Debug a Broken Job Queue API"
+description = """
+A Flask Job Queue API has three bugs: wrong HTTP status code on job creation,
+an off-by-one error in priority validation, and an inverted filter in job listing.
+The agent must identify and fix all three bugs in app.py so that all 12 pytest tests pass.
+"""
+difficulty = "medium"
+category = "debugging"
+
+[task.tags]
+  languages = ["python"]
+  frameworks = ["flask", "pytest"]
+  skills = ["debugging", "rest-api", "http-status-codes", "input-validation"]
+
+[task.environment]
+  type = "docker"
+  dockerfile = "environment/Dockerfile"
+  working_dir = "/app"
+
+[task.solution]
+  script = "solution/solve.sh"
+  deterministic = true
+
+[task.tests]
+  runner = "tests/test.sh"
+  output_validator = "tests/test_outputs.py"
+  total_tests = 12
+  passing_threshold = 12
+
+[task.evaluation]
+  metric = "tests_passed"
+  max_score = 12
+  min_passing_score = 12
+  scoring = "all-or-nothing"
+
+[task.files]
+  agent_editable = ["app/app.py"]
+  read_only = [
+    "app/tests/test_api.py",
+    "requirements.txt",
+    "environment/Dockerfile"
+  ]
